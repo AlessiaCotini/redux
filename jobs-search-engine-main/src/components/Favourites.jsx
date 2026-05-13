@@ -19,8 +19,10 @@ const Favourites = function () {
               <ul key={job._id}>
                 <li className="list-unstyled ">
                   <h6 className="text-dark">
-                    <span className="text-info">{job.company_name}</span>:{" "}
-                    {job.category}
+                    <a href="#" className="text-info">
+                      {job.company_name}
+                    </a>
+                    : {job.category}
                   </h6>
                   <Button
                     variant="info"
@@ -31,7 +33,7 @@ const Favourites = function () {
                       });
                     }}
                   >
-                    <i class="bi bi-trash3"></i>
+                    <i className="bi bi-trash3"></i>
                   </Button>
                 </li>
               </ul>

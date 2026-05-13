@@ -1,10 +1,14 @@
 import { Row, Col, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+
 const Job = ({ data }) => {
   console.log(data);
   const favourites = useSelector((storeRedux) => {
     return storeRedux.favourites.content;
+  });
+  const isFavourites = favourites.some((job) => {
+    return job._id === data._id;
   });
   const dispatch = useDispatch();
   return (
@@ -22,7 +26,7 @@ const Job = ({ data }) => {
       </Col>
       <Col xs={3}>
         <Button
-          variant="dark"
+          variant={`${isFavourites ? "info" : "dark"}`}
           className="me-2"
           onClick={() => {
             if (data.state !== favourites) {
